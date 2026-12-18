@@ -1,0 +1,35 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Объекты{% endblock %}
+{% block heading %}Объекты{% endblock %}
+{% block content %}
+{% if q %}<p>Результаты поиска по запросу «{{ q }}».</p>{% endif %}
+{% for category, products in groups %}
+<section aria-labelledby="cat-{{ category.pk }}">
+  <h2 class="main__title" id="cat-{{ category.pk }}">{{ category.name }}</h2>
+  {% include 'shop/_cards.html' %}
+</section>
+{% empty %}
+<p>Ничего не найдено.</p>
+{% endfor %}
+<section aria-labelledby="prices">
+          <h2 class="main__title" id="prices">Стоимость услуг</h2>
+          <div class="card table-wrap">
+            <table class="table">
+              <caption class="visually-hidden">Прайс-лист агентства</caption>
+              <thead>
+                <tr>
+                  <th class="table__cell table__cell_head" scope="col">Услуга</th>
+                  <th class="table__cell table__cell_head" scope="col">Срок</th>
+                  <th class="table__cell table__cell_head" scope="col">Цена</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th class="table__cell" scope="row">Подбор объекта</th><td class="table__cell">1–2 недели</td><td class="table__cell">от 15 000 ₽</td></tr>
+                <tr><th class="table__cell" scope="row">Юридическая проверка</th><td class="table__cell">3 дня</td><td class="table__cell">10 000 ₽</td></tr>
+                <tr><th class="table__cell" scope="row">Сопровождение сделки</th><td class="table__cell">1 день</td><td class="table__cell">1% от цены</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+{% endblock %}

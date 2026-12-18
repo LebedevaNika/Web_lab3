@@ -1,0 +1,145 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Дом и Ключ{% endblock %} — Дом и Ключ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'global.css' %}">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link rel="stylesheet" href="{% static 'responsive.css' %}">
+</head>
+<body>
+  <div class="layout">
+    <header class="sidebar">
+      <a class="sidebar__logo" href="{% url 'index' %}">
+        <img src="{% static 'iconfinder_vector_65_09_473792 1.png' %}" alt="знак бренда">Дом и Ключ
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      {% with n=request.resolver_match.url_name %}
+      <nav class="menu" id="main-nav" aria-label="Основная навигация">
+        <ul class="menu__list">
+          <li>
+            <a class="menu__link{% if n == 'index' %} menu__link_active{% endif %}" href="{% url 'index' %}">
+              <img src="{% static 'home 2.png' %}" alt="дом">Главная
+            </a>
+          </li>
+          <li>
+            <a class="menu__link{% if n == 'objects' or n == 'product' %} menu__link_active{% endif %}" href="{% url 'objects' %}">
+              <img src="{% static 'service 1.png' %}" alt="инструменты">Объекты
+            </a>
+          </li>
+          <li>
+            <a class="menu__link{% if n == 'about' %} menu__link_active{% endif %}" href="{% url 'about' %}">
+              <img src="{% static 'settings solid 1.png' %}" alt="о нас шестиренка">О нас
+            </a>
+          </li>
+          <li>
+            <a class="menu__link{% if n == 'contacts' %} menu__link_active{% endif %}" href="{% url 'contacts' %}">
+              <img src="{% static 'user 3 1.png' %}" alt="человек">Контакты
+            </a>
+          </li>
+          <li>
+            <a class="menu__link{% if n == 'cart' %} menu__link_active{% endif %}" href="{% url 'cart' %}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg>Корзина
+              {% if cart_count %}<span class="menu__badge">{{ cart_count }}</span>{% endif %}
+            </a>
+          </li>
+        </ul>
+      </nav>
+      {% endwith %}
+    </header>
+
+    <div class="content">
+      <div class="topbar">
+        <h1 class="topbar__title">{% block heading %}{% endblock %}</h1>
+        <div class="topbar__tools">
+          <form class="search" role="search" action="{% url 'objects' %}" method="get">
+            <label class="visually-hidden" for="search">Поиск по сайту</label>
+            <input class="search__input" id="search" type="search" name="q" placeholder="Поиск по сайту" value="{{ q|default:'' }}">
+            <img class="search__icon" src="{% static 'Vector.png' %}" alt="">
+          </form>
+          <button class="icon-button" type="button" aria-label="Уведомления"><img src="{% static 'Group 3.png' %}" alt="уведомление"></button>
+          <a class="icon-button" href="{% url 'account' %}" aria-label="Личный кабинет"><img src="{% static 'settings solid 1.png' %}" alt="шестерёнка"></a>
+          <a href="{% url 'account' %}"><img class="avatar" src="{% static 'girl' %}" alt="Аватар пользователя"></a>
+          {% if user.is_authenticated %}
+          <form action="{% url 'api_logout' %}" method="post">{% csrf_token %}
+            <button class="button button_theme_primary button_size_s" type="submit">Выйти</button>
+          </form>
+          {% else %}
+          <button class="button button_theme_primary button_size_s" type="button" data-open-auth>Вход</button>
+          {% endif %}
+        </div>
+      </div>
+
+      <main class="main">
+        {% if messages %}
+        <ul class="alerts">
+          {% for m in messages %}<li class="alert alert_{{ m.level_tag }}" role="alert">{{ m }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="footer"><address>г. Москва, Вадковский пер., 3А, стр. 1 · <a href="tel:+74999733849">+7 (499) 973-38-49</a></address><p>© 2026 Дом и Ключ · <a href="{% url 'privacy' %}" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="{% static 'privacy-policy.html' %}" download>Скачать</a></p></footer>
+    </div>
+  </div>
+
+  {% if not user.is_authenticated %}
+  <dialog class="modal" id="auth-modal" aria-labelledby="auth-title">
+    <button class="modal__close" type="button" aria-label="Закрыть" data-close-auth>×</button>
+
+    <section data-view="login">
+      <h2 class="card__title" id="auth-title">Вход</h2>
+      <p class="form__success" data-note hidden></p>
+      <form class="form" action="{% url 'api_login' %}" method="post" data-auth-form="login">
+        {% csrf_token %}
+        <div class="form__field">
+          <label class="form__label" for="login-email">Email<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="login-email" type="email" name="email" required autocomplete="username">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="login-password">Пароль<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="login-password" type="password" name="password" required autocomplete="current-password">
+        </div>
+        <p class="form__error" role="alert" data-errors></p>
+        <button class="button button_theme_primary" type="submit">Войти</button>
+      </form>
+      <p class="modal__switch">Нет аккаунта? <button class="modal__link" type="button" data-show="register">Зарегистрироваться</button></p>
+    </section>
+
+    <section data-view="register" hidden>
+      <h2 class="card__title">Регистрация</h2>
+      <form class="form" action="{% url 'api_register' %}" method="post" data-auth-form="register">
+        {% csrf_token %}
+        <div class="form__field">
+          <label class="form__label" for="reg-name">Имя<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="reg-name" type="text" name="name" required minlength="3" autocomplete="name">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="reg-email">Email<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="reg-email" type="email" name="email" required autocomplete="email">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="reg-password">Пароль<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="reg-password" type="password" name="password" required minlength="8" autocomplete="new-password">
+        </div>
+        <p class="form__error" role="alert" data-errors></p>
+        <button class="button button_theme_primary" type="submit">Зарегистрироваться</button>
+      </form>
+      <p class="modal__switch">Уже есть аккаунт? <button class="modal__link" type="button" data-show="login">Войти</button></p>
+    </section>
+  </dialog>
+  {% endif %}
+
+  <script src="{% static 'burger.js' %}"></script>
+  <script src="{% static 'auth.js' %}?v=6"></script>
+  <script src="{% static 'shop.js' %}?v=4"></script>
+</body>
+</html>

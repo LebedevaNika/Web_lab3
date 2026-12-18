@@ -1,0 +1,68 @@
+{% extends 'shop/base.html' %}
+{% block title %}Личный кабинет{% endblock %}
+{% block heading %}Личный кабинет{% endblock %}
+{% block content %}
+<section class="card" aria-labelledby="profile">
+  <h2 class="card__title" id="profile">{{ user.name }}</h2>
+  <p>Email: {{ user.email }}</p>
+  <p>Роль: {{ user.get_role_display }}</p>
+  <form class="form form_narrow" action="{% url 'update_profile' %}" method="post">{% csrf_token %}
+    <h3>Редактировать профиль</h3>
+    <div class="form__field"><label class="form__label" for="profile-name">Имя</label><input class="form__input" id="profile-name" name="name" value="{{ user.name }}" required minlength="3"></div>
+    <div class="form__field"><label class="form__label" for="profile-email">Email</label><input class="form__input" id="profile-email" type="email" name="email" value="{{ user.email }}" required></div>
+    <button class="button button_theme_primary" type="submit">Сохранить профиль</button>
+  </form>
+  <form class="form form_narrow" action="{% url 'change_password' %}" method="post">{% csrf_token %}
+    <h3>Сменить пароль</h3>
+    <div class="form__field"><label class="form__label" for="old-password">Старый пароль</label><input class="form__input" id="old-password" type="password" name="old_password" required></div>
+    <div class="form__field"><label class="form__label" for="new-password">Новый пароль</label><input class="form__input" id="new-password" type="password" name="new_password" minlength="8" required></div>
+    <button class="button button_theme_primary" type="submit">Изменить пароль</button>
+  </form>
+  {% if user.role == 'admin' %}<p><a href="/admin/">Открыть панель администратора (управление БД)</a></p>{% endif %}
+</section>
+
+<section aria-labelledby="feedback">
+  <h2 class="main__title" id="feedback">{% if user.role == 'admin' %}Все отзывы и обращения пользователей{% else %}Мои отзывы и обращения{% endif %}</h2>
+  <div class="card table-wrap">
+    {% if feedback %}
+    <table class="table">
+      <caption class="visually-hidden">Отзывы и обращения</caption>
+      <thead>
+        <tr>
+          <th class="table__cell table__cell_head" scope="col">Дата</th>
+          {% if user.role == 'admin' %}<th class="table__cell table__cell_head" scope="col">Пользователь</th>{% endif %}
+          <th class="table__cell table__cell_head" scope="col">Объект / тема</th>
+          <th class="table__cell table__cell_head" scope="col">Оценка</th>
+          <th class="table__cell table__cell_head" scope="col">Сообщение</th>
+          <th class="table__cell table__cell_head" scope="col">Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in feedback %}
+        <tr>
+          <td class="table__cell">{{ f.created_at|date:"d.m.Y H:i" }}</td>
+          {% if user.role == 'admin' %}<td class="table__cell">{{ f.user.name }}</td>{% endif %}
+          <td class="table__cell">{% if f.product %}<a href="{% url 'product' f.product.pk %}">{{ f.product.name }}</a>{% else %}{{ f.subject }}{% endif %}</td>
+          <td class="table__cell">{{ f.rating|default:"—" }}</td>
+          <td class="table__cell">{{ f.message }}</td>
+          <td class="table__cell">{{ f.get_status_display }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>Пока ничего нет.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card" aria-labelledby="orders">
+    <h2 class="card__title" id="orders">История заказов</h2>
+    <ul class="list">
+      {% for o in orders %}
+      <li>Заказ №{{ o.pk }} от {{ o.created_at|date:"d.m.Y H:i" }} — {{ o.total_text }} ₽
+        ({% for i in o.items.all %}{{ i.product_name }} × {{ i.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %})</li>
+      {% empty %}<li>Заказов пока нет.</li>{% endfor %}
+    </ul>
+</section>
+{% endblock %}

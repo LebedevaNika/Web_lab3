@@ -1,0 +1,42 @@
+{% extends 'shop/base.html' %}
+{% block title %}Корзина{% endblock %}
+{% block heading %}Корзина{% endblock %}
+{% block content %}
+<section class="card table-wrap" data-cart-server>
+  {% if items %}
+  <table class="table">
+    <caption class="visually-hidden">Товары в корзине</caption>
+    <thead>
+      <tr data-cart-row data-product-id="{{ i.product.pk }}" data-product-qty="{{ i.quantity }}">
+        <th class="table__cell table__cell_head" scope="col">Товар</th>
+        <th class="table__cell table__cell_head" scope="col">Цена</th>
+        <th class="table__cell table__cell_head" scope="col">Кол-во</th>
+        <th class="table__cell table__cell_head" scope="col">Сумма</th>
+        <th class="table__cell table__cell_head" scope="col"><span class="visually-hidden">Действия</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in items %}
+      <tr>
+        <th class="table__cell" scope="row"><a href="{% url 'product' i.product.pk %}">{{ i.product.name }}</a></th>
+        <td class="table__cell">{{ i.product.price_text }} ₽</td>
+        <td class="table__cell">{{ i.quantity }}</td>
+        <td class="table__cell">{{ i.subtotal_text }} ₽</td>
+        <td class="table__cell">
+          <form action="{% url 'cart_remove' i.product.pk %}" method="post">{% csrf_token %}
+            <button class="button button_theme_primary button_size_s" type="submit">Убрать</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="cart__total">Итого: <strong>{{ total_text }} ₽</strong></p>
+  <form action="{% url 'checkout' %}" method="post" data-cart-clear>{% csrf_token %}
+    <button class="button button_theme_primary" type="submit">Оформить покупку</button>
+  </form>
+  {% else %}
+  <p>Корзина пуста. <a href="{% url 'objects' %}">Перейти к объектам</a></p>
+  {% endif %}
+</section>
+{% endblock %}

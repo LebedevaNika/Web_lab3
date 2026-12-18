@@ -1,0 +1,43 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Контакты{% endblock %}
+{% block heading %}Контакты{% endblock %}
+{% block content %}
+        <section class="contacts" aria-labelledby="contacts">
+          <div class="card">
+            <h2 class="card__title" id="contacts">Как нас найти</h2>
+            <address class="contacts__address">
+              <p>г. Москва, Вадковский пер., 3А, стр. 1</p>
+              <p><a href="tel:+74999733849">+7 (499) 973-38-49</a></p>
+              <p><a href="mailto:stankin@yandex.ru">stankin@yandex.ru</a></p>
+              <p>Пн–Вс, 08:00–20:00</p>
+            </address>
+          </div>
+          <iframe class="contacts__map" title="Карта: офис агентства"
+            src="https://www.google.com/maps?q=Москва,+Вадковский+пер.,+3А,+стр.+1&output=embed"
+            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+        
+<section class="card" aria-labelledby="fb">
+  <h2 class="card__title" id="fb">Обратная связь</h2>
+  {% if user.is_authenticated %}
+  <form class="form form_narrow" action="{% url 'send_feedback' %}" method="post">
+    {% csrf_token %}
+    <div class="form__field">
+      <label class="form__label" for="fb-subject">Тема<span class="form__required" aria-hidden="true"> *</span></label>
+      <select class="form__input" id="fb-subject" name="subject" required>
+        <option value="" disabled selected>Выберите тему</option>
+        {% for s in subjects %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="form__field">
+      <label class="form__label" for="fb-message">Сообщение<span class="form__required" aria-hidden="true"> *</span></label>
+      <textarea class="form__input" id="fb-message" name="message" rows="5" required minlength="10"></textarea>
+    </div>
+    <button class="button button_theme_primary" type="submit">Отправить</button>
+  </form>
+  {% else %}
+  <p>Чтобы отправить сообщение, <button class="modal__link" type="button" data-open-auth>войдите в аккаунт</button>.</p>
+  {% endif %}
+</section>
+{% endblock %}

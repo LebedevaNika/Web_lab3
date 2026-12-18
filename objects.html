@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Объекты - Дом и Ключ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="layout">
+    <header class="sidebar">
+      <a class="sidebar__logo" href="index.html">
+        <img src="img/iconfinder_vector_65_09_473792 1.png" alt="знак бренда">Дом и Ключ
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <nav class="menu" id="main-nav" aria-label="Основная навигация">
+        <ul class="menu__list">
+          <li>
+            <a class="menu__link" href="index.html">
+              <img src="img/home 2.png" alt="дом">Главная
+            </a>
+          </li>
+          <li>
+            <a class="menu__link menu__link_active" href="objects.html" aria-current="page">
+              <img src="img/service 1.png" alt="инструменты">Объекты
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="about.html">
+              <img src="img/settings solid 1.png" alt="о нас шестиренка">О нас
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="contacts.html">
+              <img src="img/user 3 1.png" alt="человек">Контакты
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <div class="content">
+      <div class="topbar">
+        <h1 class="topbar__title">Объекты</h1>
+        <div class="topbar__tools">
+          <form class="search" role="search" action="#" method="get">
+            <label class="visually-hidden" for="search">Поиск по сайту</label>
+            <input class="search__input" id="search" type="search" name="q" placeholder="Поиск по сайту">
+            <img class="search__icon" src="img/Vector.png" alt="">
+          </form>
+          <button class="icon-button" type="button" aria-label="Уведомления"><img src="img/Group 3.png" alt="уведомление"></button>
+          <img class="avatar" src="img/girl" alt="Аватар пользователя">
+        </div>
+      </div>
+      <main class="main">
+        <section aria-labelledby="flats">
+          <h2 class="main__title" id="flats">Квартиры</h2>
+          <ul class="catalog">
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/квартира2.jpg" alt="Квартиры: 1-комнатная, 38 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">1-комнатная, 38 м²</h3>
+              <p class="property-card__price">5 900 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/квартира1.jpg" alt="Квартиры: 2-комнатная, 54 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">2-комнатная, 54 м²</h3>
+              <p class="property-card__price">8 400 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/квартира4.jpg" alt="Квартиры: 3-комнатная, 82 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">3-комнатная, 82 м²</h3>
+              <p class="property-card__price">12 700 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          </ul>
+        </section>
+        <section aria-labelledby="houses">
+          <h2 class="main__title" id="houses">Дома</h2>
+          <ul class="catalog">
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/дом.jpg" alt="Дома: Дом с участком, 120 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">Дом с участком, 120 м²</h3>
+              <p class="property-card__price">15 900 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/дом4.jpg" alt="Дома: Коттедж, 180 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">Коттедж, 180 м²</h3>
+              <p class="property-card__price">24 500 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/дом2.png" alt="Дома: Дача, 60 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">Дача, 60 м²</h3>
+              <p class="property-card__price">6 300 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          </ul>
+        </section>
+        <section aria-labelledby="commercial">
+          <h2 class="main__title" id="commercial">Коммерческая недвижимость</h2>
+          <ul class="catalog">
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/офис.jpg" alt="Коммерческая недвижимость: Офис в центре, 75 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">Офис в центре, 75 м²</h3>
+              <p class="property-card__price">11 200 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/торговое.jpg" alt="Коммерческая недвижимость: Торговое помещение, 40 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">Торговое помещение, 40 м²</h3>
+              <p class="property-card__price">7 800 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/склад.jpg" alt="Коммерческая недвижимость: Склад, 300 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">Склад, 300 м²</h3>
+              <p class="property-card__price">14 000 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          </ul>
+        </section>
+        <section aria-labelledby="prices">
+          <h2 class="main__title" id="prices">Стоимость услуг</h2>
+          <div class="card table-wrap">
+            <table class="table">
+              <caption class="visually-hidden">Прайс-лист агентства</caption>
+              <thead>
+                <tr>
+                  <th class="table__cell table__cell_head" scope="col">Услуга</th>
+                  <th class="table__cell table__cell_head" scope="col">Срок</th>
+                  <th class="table__cell table__cell_head" scope="col">Цена</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th class="table__cell" scope="row">Подбор объекта</th><td class="table__cell">1–2 недели</td><td class="table__cell">от 15 000 ₽</td></tr>
+                <tr><th class="table__cell" scope="row">Юридическая проверка</th><td class="table__cell">3 дня</td><td class="table__cell">10 000 ₽</td></tr>
+                <tr><th class="table__cell" scope="row">Сопровождение сделки</th><td class="table__cell">1 день</td><td class="table__cell">1% от цены</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+      <footer class="footer"><address>г. Москва, Вадковский пер., 3А, стр. 1 · <a href="tel:+74999733849">+7 (499) 973-38-49</a></address><p>© 2026 Дом и Ключ</p></footer>
+    </div>
+  </div>
+  <script src="js/burger.js"></script>
+</body>
+</html>

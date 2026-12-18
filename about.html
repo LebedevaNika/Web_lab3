@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О нас - Дом и Ключ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="layout">
+    <header class="sidebar">
+      <a class="sidebar__logo" href="index.html">
+        <img src="img/iconfinder_vector_65_09_473792 1.png" alt="знак бренда">Дом и Ключ
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <nav class="menu" id="main-nav" aria-label="Основная навигация">
+        <ul class="menu__list">
+          <li>
+            <a class="menu__link" href="index.html">
+              <img src="img/home 2.png" alt="дом">Главная
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="objects.html">
+              <img src="img/service 1.png" alt="инструменты">Объекты
+            </a>
+          </li>
+          <li>
+            <a class="menu__link menu__link_active" href="about.html" aria-current="page">
+              <img src="img/settings solid 1.png" alt="о нас шестиренка">О нас
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="contacts.html">
+              <img src="img/user 3 1.png" alt="человек">Контакты
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <div class="content">
+      <div class="topbar">
+        <h1 class="topbar__title">О нас</h1>
+        <div class="topbar__tools">
+          <form class="search" role="search" action="#" method="get">
+            <label class="visually-hidden" for="search">Поиск по сайту</label>
+            <input class="search__input" id="search" type="search" name="q" placeholder="Поиск по сайту">
+            <img class="search__icon" src="img/Vector.png" alt="">
+          </form>
+          <button class="icon-button" type="button" aria-label="Уведомления"><img src="img/Group 3.png" alt="уведомление"></button>
+          <img class="avatar" src="img/girl" alt="Аватар пользователя">
+        </div>
+      </div>
+      <main class="main">
+        <section class="card" aria-labelledby="who">
+          <h2 class="card__title" id="who">Агентство «Дом и Ключ»</h2>
+          <p class="about__text">Мы работаем с 2012 года и помогли найти жильё и коммерческие помещения более чем 2 000 клиентов. Отвечаем за результат: проверяем документы, ведём переговоры и сопровождаем сделку.</p>
+        </section>
+        <section aria-labelledby="team">
+          <h2 class="main__title" id="team">Наша команда</h2>
+          <ul class="team">
+          <li>
+            <article class="card team-card">
+              <img class="team-card__photo" src="img/Livia.jpg" alt="Ливия Батор, Директор" width="120" height="120" loading="lazy">
+              <h3 class="team-card__name">Ливия Батор</h3>
+              <p class="team-card__role">Директор</p>
+            </article>
+          </li>
+          <li>
+            <article class="card team-card">
+              <img class="team-card__photo" src="img/Randy.jpg" alt="Ренди Пресс, Агент по жилой недвижимости" width="120" height="120" loading="lazy">
+              <h3 class="team-card__name">Ренди Пресс</h3>
+              <p class="team-card__role">Агент по жилой недвижимости</p>
+            </article>
+          </li>
+          <li>
+            <article class="card team-card">
+              <img class="team-card__photo" src="img/Workman.jpg" alt="Воркмен, Юрист" width="120" height="120" loading="lazy">
+              <h3 class="team-card__name">Воркмен</h3>
+              <p class="team-card__role">Юрист</p>
+            </article>
+          </li>
+          </ul>
+        </section>
+
+        <blockquote class="card quote"><p>Хорошая сделка - когда клиент спокоен на каждом шаге.</p></blockquote>
+      </main>
+      <footer class="footer"><address>г. Москва, Вадковский пер., 3А, стр. 1 · <a href="tel:+74999733849">+7 (499) 973-38-49</a></address><p>© 2026 Дом и Ключ</p></footer>
+    </div>
+  </div>
+  <script src="js/burger.js"></script>
+</body>
+</html>

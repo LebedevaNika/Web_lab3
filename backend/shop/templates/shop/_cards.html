@@ -1,0 +1,19 @@
+{% load static %}
+<ul class="catalog">
+  {% for p in products %}
+  <li>
+    <article class="property-card">
+      <a class="property-card__link" href="{% url 'product' p.pk %}">
+        {% with gallery=p.images.all %}
+        {% if gallery %}<img class="property-card__image" src="{% static 'objects/'|add:gallery.0.image %}" alt="{{ p.name }}" loading="lazy">
+        {% else %}<img class="property-card__image" src="{% static p.image %}" alt="{{ p.name }}" loading="lazy">{% endif %}
+        {% endwith %}
+        <h3 class="property-card__title">{{ p.name }}</h3>
+      </a>
+      <p class="property-card__stock">{% if p.quantity %}В наличии: {{ p.quantity }} шт.{% else %}Нет в наличии{% endif %}</p>
+      <p class="property-card__price">{{ p.price_text }} ₽</p>
+      <a class="property-card__button button button_theme_primary" href="{% url 'product' p.pk %}">Подробнее</a>
+    </article>
+  </li>
+  {% endfor %}
+</ul>

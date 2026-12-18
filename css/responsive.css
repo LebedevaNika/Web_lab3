@@ -1,0 +1,60 @@
+/* ===== Адаптив. Подключается ПОСЛЕ style.css и переопределяет его на узких экранах =====
+   Desktop ≥1200px — как в style.css | Tablet 768–1199px | Mobile <768px */
+
+/* Бургер-кнопка: на компьютере скрыта */
+.burger { display: none; flex-direction: column; gap: 5px; padding: 8px; border: none; background: none; cursor: pointer; }
+.burger:focus-visible { outline: 2px solid var(--color-accent); }
+.burger__line { display: block; width: 26px; height: 3px; border-radius: 2px; background: var(--color-heading); transition: transform 0.3s ease, opacity 0.3s ease; }
+.burger[aria-expanded="true"] .burger__line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger[aria-expanded="true"] .burger__line:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] .burger__line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---------- Tablet: 768–1199px (две колонки) ---------- */
+@media (max-width: 1199px) {
+  :root { --sidebar-width: 200px; }
+  .layout { min-width: 0; }
+  .sidebar__logo { padding: 0 20px; font-size: 1.25rem; }
+  .menu__link { gap: 14px; padding: 14px 20px 14px 28px; }
+  .topbar { padding: 0 24px; }
+  .topbar__tools { gap: 12px; }
+  .search__input { width: 180px; }
+  .main { padding: 24px; }
+  .catalog, .team, .stats, .forms-grid { grid-template-columns: repeat(2, 1fr); }
+  .contacts { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; }
+  .hero__image { width: 100%; }
+}
+
+/* ---------- Mobile: меньше 768px (одна колонка + бургер) ---------- */
+@media (max-width: 767px) {
+  .layout { display: block; }
+
+  .sidebar { position: relative; height: auto; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0; padding: 16px 20px; }
+  .sidebar__logo { padding: 0; }
+  .burger { display: flex; }
+  .menu { display: none; width: 100%; margin-top: 12px; }
+  .menu.active { display: block; }
+  .menu__link { padding: 12px 0; }
+  .menu__link_active::before { display: none; }
+
+  .topbar { flex-wrap: wrap; gap: 16px; height: auto; padding: 16px 20px; }
+  .topbar__tools { width: 100%; }
+  .search { flex: 1; }
+  .search__input { width: 100%; }
+
+  .main { padding: 20px; }
+  .stats, .catalog, .team, .split, .forms-grid { grid-template-columns: 1fr; }
+  .hero { padding: 24px; }
+  .contacts__map { height: 300px; }
+  .footer { flex-direction: column; gap: 8px; padding: 20px; }
+}
+
+
+/* ===== ЛР3: добавки для верхней панели и карточки товара ===== */
+@media (max-width: 1199px) {
+  .topbar { flex-wrap: wrap; gap: 12px; height: auto; padding: 16px 24px; }
+  .product { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .topbar__tools { flex-wrap: wrap; }
+}

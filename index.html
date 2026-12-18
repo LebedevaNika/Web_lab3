@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная - Дом и Ключ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="layout">
+    <header class="sidebar">
+      <a class="sidebar__logo" href="index.html">
+        <img src="img/iconfinder_vector_65_09_473792 1.png" alt="знак бренда">Дом и Ключ
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <nav class="menu" id="main-nav" aria-label="Основная навигация">
+        <ul class="menu__list">
+          <li>
+            <a class="menu__link menu__link_active" href="index.html" aria-current="page">
+              <img src="img/home 2.png" alt="дом">Главная
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="objects.html">
+              <img src="img/service 1.png" alt="инструменты">Объекты
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="about.html">
+              <img src="img/settings solid 1.png" alt="о нас шестиренка">О нас
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="contacts.html">
+              <img src="img/user 3 1.png" alt="человек">Контакты
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <div class="content">
+      <div class="topbar">
+        <h1 class="topbar__title">Главная</h1>
+        <div class="topbar__tools">
+          <form class="search" role="search" action="#" method="get">
+            <label class="visually-hidden" for="search">Поиск по сайту</label>
+            <input class="search__input" id="search" type="search" name="q" placeholder="Поиск по сайту">
+            <img class="search__icon" src="img/Vector.png" alt="">
+          </form>
+          <button class="icon-button" type="button" aria-label="Уведомления"><img src="img/Group 3.png" alt="уведомление"></button>
+          <img class="avatar" src="img/girl" alt="Аватар пользователя">
+        </div>
+      </div>
+      <main class="main">
+        <section class="hero card card_blue">
+          <div class="hero__text">
+            <h2 class="hero__title">Найдём жильё, в котором вам хорошо</h2>
+            <p>Подбираем квартиры, дома и коммерческую недвижимость и сопровождаем сделку от первого просмотра до ключей.</p>
+            <a class="button button_theme_light" href="objects.html">Смотреть объекты</a>
+          </div>
+          <img class="hero__image" src="img/жк.jpeg" alt="Современный жилой дом">
+        </section>
+        <ul class="stats">
+          <li class="card stat">
+          <span class="stat__icon stat__icon_blue"> <img src="img/Group 374.png" alt="сумка"> </span>
+            <p><span class="stat__label">Объектов в базе</span><br><strong class="stat__value">1 250</strong></p>
+          </li>
+          <li class="card stat">
+            <span class="stat__icon stat__icon_blue" aria-hidden="true"><img src="img/Group 296.png" alt="инструменты"></span>
+            <p><span class="stat__label">Сделок закрыто</span><br><strong class="stat__value">2 000</strong></p>
+          </li>
+          <li class="card stat">
+            <span class="stat__icon stat__icon_pink" aria-hidden="true"><img src="img/Group 293.png" alt="график вверх"></span>
+            <p><span class="stat__label">Лет на рынке</span><br><strong class="stat__value">14</strong></p>
+          </li>
+          <li class="card stat">
+            <span class="stat__icon stat__icon_teal" aria-hidden="true"><img src="img/Group 299.png" alt="человечек"></span>
+            <p><span class="stat__label">Довольных клиентов</span><br><strong class="stat__value">98%</strong></p>
+          </li>
+        </ul>
+        <section aria-labelledby="popular">
+          <h2 class="main__title" id="popular">Популярные объекты</h2>
+          <ul class="catalog">
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/квартира1.jpg" alt="Объект: 2-комнатная квартира, 54 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">2-комнатная квартира, 54 м²</h3>
+              <p class="property-card__price">8 400 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/дом.jpg" alt="Объект: Дом с участком, 120 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">Дом с участком, 120 м²</h3>
+              <p class="property-card__price">15 900 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          <li>
+            <article class="property-card">
+              <img class="property-card__image" src="img/офис.jpg" alt="Объект: Офис в центре, 75 м²" width="600" height="400" loading="lazy">
+              <h3 class="property-card__title">Офис в центре, 75 м²</h3>
+              <p class="property-card__price">11 200 000 ₽</p>
+              <a class="property-card__button button button_theme_primary" href="contacts.html">Оставить заявку</a>
+            </article>
+          </li>
+          </ul>
+        </section>
+
+        <div class="split">
+          <section class="card">
+            <h2 class="card__title">Почему выбирают нас</h2>
+            <ul class="list">
+              <li>Проверяем юридическую чистоту каждого объекта</li>
+              <li>Показываем только актуальные предложения</li>
+              <li>Берём комиссию только после сделки</li>
+            </ul>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Как мы работаем</h2>
+            <ol class="list list_ordered">
+              <li>Вы оставляете заявку и рассказываете, что ищете.</li>
+              <li>Мы подбираем варианты и организуем просмотры.</li>
+              <li>Проверяем документы и сопровождаем сделку.</li>
+            </ol>
+          </section>
+        </div>
+      </main>
+      <footer class="footer"><address>г. Москва, Вадковский пер., 3А, стр. 1 · <a href="tel:+74999733849">+7 (499) 973-38-49</a></address><p>© 2026 Дом и Ключ</p></footer>
+    </div>
+  </div>
+  <script src="js/burger.js"></script>
+</body>
+</html>

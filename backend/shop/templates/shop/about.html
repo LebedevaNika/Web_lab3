@@ -1,0 +1,39 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}О нас{% endblock %}
+{% block heading %}О нас{% endblock %}
+{% block content %}
+        <section class="card" aria-labelledby="who">
+          <h2 class="card__title" id="who">Агентство «Дом и Ключ»</h2>
+          <p class="about__text">Мы работаем с 2012 года и помогли найти жильё и коммерческие помещения более чем 2 000 клиентов. Отвечаем за результат: проверяем документы, ведём переговоры и сопровождаем сделку.</p>
+        </section>
+        <section aria-labelledby="team">
+          <h2 class="main__title" id="team">Наша команда</h2>
+          <ul class="team">
+          <li>
+            <article class="card team-card">
+              <img class="team-card__photo" src="{% static 'Livia.jpg' %}" alt="Ливия Батор, Директор" width="120" height="120" loading="lazy">
+              <h3 class="team-card__name">Ливия Батор</h3>
+              <p class="team-card__role">Директор</p>
+            </article>
+          </li>
+          <li>
+            <article class="card team-card">
+              <img class="team-card__photo" src="{% static 'Randy.jpg' %}" alt="Ренди Пресс, Агент по жилой недвижимости" width="120" height="120" loading="lazy">
+              <h3 class="team-card__name">Ренди Пресс</h3>
+              <p class="team-card__role">Агент по жилой недвижимости</p>
+            </article>
+          </li>
+          <li>
+            <article class="card team-card">
+              <img class="team-card__photo" src="{% static 'Workman.jpg' %}" alt="Воркмен, Юрист" width="120" height="120" loading="lazy">
+              <h3 class="team-card__name">Воркмен</h3>
+              <p class="team-card__role">Юрист</p>
+            </article>
+          </li>
+          </ul>
+        </section>
+
+        <blockquote class="card quote"><p>Хорошая сделка - когда клиент спокоен на каждом шаге.</p></blockquote>
+      
+{% endblock %}

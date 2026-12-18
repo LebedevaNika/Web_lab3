@@ -1,0 +1,68 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Главная{% endblock %}
+{% block heading %}Главная{% endblock %}
+{% block content %}
+        <section class="hero card card_blue">
+          <div class="hero__text">
+            <h2 class="hero__title">Найдём жильё, в котором вам хорошо</h2>
+            <p>Подбираем квартиры, дома и коммерческую недвижимость и сопровождаем сделку от первого просмотра до ключей.</p>
+            <a class="button button_theme_light" href="{% url 'objects' %}">Смотреть объекты</a>
+          </div>
+          <img class="hero__image" src="{% static 'жк.jpeg' %}" alt="Современный жилой дом">
+        </section>
+        <section class="card slider" aria-label="Предложения агентства" data-slider>
+          <div class="slider__slides">
+          {% for slide in slides %}
+            <article class="slider__slide{% if forloop.first %} slider__slide_active{% endif %}" data-slide {% if not forloop.first %}hidden{% endif %}>
+              <img src="{% static slide.image %}" alt="{{ slide.name }}">
+              <div><p class="product__category">Предложение агентства</p><h2>{{ slide.name }}</h2>
+                <p>{{ slide.price_text }} ₽</p><a class="button button_theme_primary" href="{% url 'product' slide.pk %}">Подробнее</a></div>
+            </article>
+          {% endfor %}
+          </div>
+          {% if slides|length > 1 %}<div class="slider__controls"><button type="button" data-slide-prev aria-label="Предыдущий слайд">←</button><span data-slide-count></span><button type="button" data-slide-next aria-label="Следующий слайд">→</button></div>{% endif %}
+        </section>
+        <ul class="stats">
+          <li class="card stat">
+          <span class="stat__icon stat__icon_blue"> <img src="{% static 'Group 374.png' %}" alt="сумка"> </span>
+            <p><span class="stat__label">Объектов в базе</span><br><strong class="stat__value">1 250</strong></p>
+          </li>
+          <li class="card stat">
+            <span class="stat__icon stat__icon_blue" aria-hidden="true"><img src="{% static 'Group 296.png' %}" alt="инструменты"></span>
+            <p><span class="stat__label">Сделок закрыто</span><br><strong class="stat__value">2 000</strong></p>
+          </li>
+          <li class="card stat">
+            <span class="stat__icon stat__icon_pink" aria-hidden="true"><img src="{% static 'Group 293.png' %}" alt="график вверх"></span>
+            <p><span class="stat__label">Лет на рынке</span><br><strong class="stat__value">14</strong></p>
+          </li>
+          <li class="card stat">
+            <span class="stat__icon stat__icon_teal" aria-hidden="true"><img src="{% static 'Group 299.png' %}" alt="человечек"></span>
+            <p><span class="stat__label">Довольных клиентов</span><br><strong class="stat__value">98%</strong></p>
+          </li>
+        </ul>
+        <section aria-labelledby="popular">
+          <h2 class="main__title" id="popular">Популярные объекты</h2>
+          {% include 'shop/_cards.html' %}
+        </section>
+
+        <div class="split">
+          <section class="card">
+            <h2 class="card__title">Почему выбирают нас</h2>
+            <ul class="list">
+              <li>Проверяем юридическую чистоту каждого объекта</li>
+              <li>Показываем только актуальные предложения</li>
+              <li>Берём комиссию только после сделки</li>
+            </ul>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Как мы работаем</h2>
+            <ol class="list list_ordered">
+              <li>Вы оставляете заявку и рассказываете, что ищете.</li>
+              <li>Мы подбираем варианты и организуем просмотры.</li>
+              <li>Проверяем документы и сопровождаем сделку.</li>
+            </ol>
+          </section>
+        </div>
+      
+{% endblock %}

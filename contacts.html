@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты - Дом и Ключ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="layout">
+    <header class="sidebar">
+      <a class="sidebar__logo" href="index.html">
+        <img src="img/iconfinder_vector_65_09_473792 1.png" alt="знак бренда">Дом и Ключ
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <nav class="menu" id="main-nav" aria-label="Основная навигация">
+        <ul class="menu__list">
+          <li>
+            <a class="menu__link" href="index.html">
+              <img src="img/home 2.png" alt="дом">Главная
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="objects.html">
+              <img src="img/service 1.png" alt="инструменты">Объекты
+            </a>
+          </li>
+          <li>
+            <a class="menu__link" href="about.html">
+              <img src="img/settings solid 1.png" alt="о нас шестиренка">О нас
+            </a>
+          </li>
+          <li>
+            <a class="menu__link menu__link_active" href="contacts.html" aria-current="page">
+              <img src="img/user 3 1.png" alt="человек">Контакты
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <div class="content">
+      <div class="topbar">
+        <h1 class="topbar__title">Контакты</h1>
+        <div class="topbar__tools">
+          <form class="search" role="search" action="#" method="get">
+            <label class="visually-hidden" for="search">Поиск по сайту</label>
+            <input class="search__input" id="search" type="search" name="q" placeholder="Поиск по сайту">
+            <img class="search__icon" src="img/Vector.png" alt="">
+          </form>
+          <button class="icon-button" type="button" aria-label="Уведомления"><img src="img/Group 3.png" alt="уведомление"></button>
+          <img class="avatar" src="img/girl" alt="Аватар пользователя">
+        </div>
+      </div>
+      <main class="main">
+        <section class="contacts" aria-labelledby="contacts">
+          <div class="card">
+            <h2 class="card__title" id="contacts">Как нас найти</h2>
+            <address class="contacts__address">
+              <p>г. Москва, Вадковский пер., 3А, стр. 1</p>
+              <p><a href="tel:+74999733849">+7 (499) 973-38-49</a></p>
+              <p><a href="mailto:stankin@yandex.ru">stankin@yandex.ru</a></p>
+              <p>Пн–Вс, 08:00–20:00</p>
+            </address>
+          </div>
+          <iframe class="contacts__map" title="Карта: офис агентства"
+            src="https://www.google.com/maps?q=Москва,+Вадковский+пер.,+3А,+стр.+1&output=embed"
+            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+        <section aria-labelledby="forms">
+          <h2 class="main__title" id="forms">Формы</h2>
+          <div class="forms-grid">
+          <section class="card" aria-labelledby="f-reg"><h3 class="card__title" id="f-reg">Регистрация</h3>
+      <form class="form" action="#" method="post" name="registration">
+        <div class="form__field">
+          <label class="form__label" for="reg-username">Имя пользователя<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="reg-username" type="text" name="username" required minlength="3">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="reg-email">Email<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="reg-email" type="email" name="email" required autocomplete="email">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="reg-password">Пароль<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="reg-password" type="password" name="password" required minlength="8" autocomplete="new-password">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="reg-password-confirm">Подтверждение пароля<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="reg-password-confirm" type="password" name="password_confirm" required autocomplete="new-password">
+        </div>
+        <div class="form__field form__field_checkbox">
+          <input class="form__checkbox" id="reg-terms" type="checkbox" name="terms" required>
+          <label class="form__label" for="reg-terms">Согласен с <a href="#">условиями и политикой конфиденциальности</a><span class="form__required" aria-hidden="true"> *</span></label>
+        </div>
+        <button class="button button_theme_primary" type="submit">Зарегистрироваться</button>
+      </form>
+          </section>
+          <section class="card" aria-labelledby="f-log"><h3 class="card__title" id="f-log">Вход</h3>
+      <form class="form" action="#" method="post" name="login">
+        <div class="form__field">
+          <label class="form__label" for="log-email">Email<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="log-email" type="email" name="email" required autocomplete="username">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="log-password">Пароль<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="log-password" type="password" name="password" required autocomplete="current-password">
+        </div>
+        <div class="form__field form__field_checkbox">
+          <input class="form__checkbox" id="log-remember" type="checkbox" name="remember">
+          <label class="form__label" for="log-remember">Запомнить меня</label>
+        </div>
+        <button class="button button_theme_primary" type="submit">Войти</button>
+      </form>
+          </section>
+          <section class="card" aria-labelledby="f-fb"><h3 class="card__title" id="f-fb">Обратная связь</h3>
+      <form class="form" action="#" method="post" name="feedback">
+        <div class="form__field">
+          <label class="form__label" for="fb-name">Имя<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="fb-name" type="text" name="name" required autocomplete="name">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="fb-email">Email<span class="form__required" aria-hidden="true"> *</span></label>
+          <input class="form__input" id="fb-email" type="email" name="email" required autocomplete="email">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="fb-subject">Тема<span class="form__required" aria-hidden="true"> *</span></label>
+          <select class="form__input" id="fb-subject" name="subject" required>
+            <option value="" disabled selected>Выберите тему</option>
+            <option value="buy">Покупка</option>
+            <option value="sell">Продажа</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="fb-message">Сообщение<span class="form__required" aria-hidden="true"> *</span></label>
+          <textarea class="form__input" id="fb-message" name="message" rows="5" required></textarea>
+        </div>
+        <div class="form__field form__field_checkbox">
+          <input class="form__checkbox" id="fb-privacy" type="checkbox" name="privacy" required>
+          <label class="form__label" for="fb-privacy">Даю согласие на обработку персональных данных<span class="form__required" aria-hidden="true"> *</span></label>
+        </div>
+        <button class="button button_theme_primary" type="submit">Отправить</button>
+      </form>
+          </section>
+          </div>
+          <p class="form__note"><span class="form__required">*</span> — обязательные поля</p>
+        </section>
+      </main>
+      <footer class="footer"><address>г. Москва, Вадковский пер., 3А, стр. 1 · <a href="tel:+74999733849">+7 (499) 973-38-49</a></address><p>© 2026 Дом и Ключ</p></footer>
+    </div>
+  </div>
+  <script src="js/burger.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>
